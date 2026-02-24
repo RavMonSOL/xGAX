@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solana Presale</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #080b15;
+        --card: #111827;
+        --accent: #60a5fa;
+        --accent-2: #22d3ee;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --danger: #f87171;
+        --success: #34d399;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #172554 0%, var(--bg) 60%);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+      }
+
+      .card {
+        width: min(100%, 520px);
+        background: linear-gradient(165deg, rgba(17, 24, 39, 0.98), rgba(2, 6, 23, 0.95));
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 12px 32px rgba(2, 8, 23, 0.45);
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: 1.6rem;
+      }
+
+      .lead {
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+
+      .wallet-row,
+      .input-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.9rem;
+      }
+
+      select,
+      input,
+      button {
+        border-radius: 0.75rem;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: #0f172a;
+        color: var(--text);
+        font: inherit;
+        padding: 0.75rem 0.9rem;
+      }
+
+      select,
+      input {
+        flex: 1 1 220px;
+      }
+
+      button {
+        cursor: pointer;
+        transition: transform 120ms ease, opacity 120ms ease;
+      }
+
+      button:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      button:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      .primary {
+        border: 0;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #001427;
+        font-weight: 700;
+      }
+
+      .address,
+      .status,
+      .result {
+        margin-top: 0.8rem;
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        word-break: break-all;
+      }
+
+      .status.error {
+        color: var(--danger);
+      }
+
+      .status.success {
+        color: var(--success);
+      }
+
+      a {
+        color: #7dd3fc;
+      }
+
+      small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>🚀 Solana Token Presale</h1>
+      <p class="lead">
+        Minimum contribution is <strong>1 SOL</strong>. Connect a wallet, enter your contribution, and submit the transaction.
+      </p>
+
+      <div class="wallet-row">
+        <select id="walletSelect" aria-label="Select wallet">
+          <option value="phantom">Phantom</option>
+          <option value="solflare">Solflare</option>
+          <option value="other">Other compatible wallet</option>
+        </select>
+        <button id="connectBtn" class="primary">Connect Wallet</button>
+      </div>
+
+      <div class="input-row">
+        <input id="amountInput" type="number" min="1" step="0.01" value="1" />
+        <button id="presaleBtn" class="primary" disabled>Send to Presale</button>
+      </div>
+
+      <small>Destination wallet: 5YvmnB26p4iq2N1ZQ3cDXqF6n4nUd1ZnzkbU35q7ypRb</small>
+
+      <div id="walletAddress" class="address" hidden></div>
+      <div id="status" class="status" hidden></div>
+      <div id="result" class="result" hidden></div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
